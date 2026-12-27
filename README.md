@@ -35,4 +35,4 @@ dotnet build -c Release ModMenu -p:GameDir="C:\path\to\Ultimate Chicken Horse"
 
 This also copies `ModMenu.dll` to `BepInEx\plugins`.
 
-The window is drawn by two shared files, `NeonUI.cs` and `DragWindow.cs`, which are not part of this repo. The project expects them in `catcar/Shared`, next to this repo's folder, and doesn't build without them.
+The window is drawn by two shared files, `NeonUI.cs` and `DragWindow.cs`, which are not part of this repo. The project expects them in `catcar/Shared`, next to this repo's folder, and doesn't build without them. That code is not public yet, sorry. I might release it once CATCAR and our Automedon mod collection launches.
