@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>ModMenu</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <GameDir Condition="'$(GameDir)' == ''">H:\Games\SteamLibrary\steamapps\common\Ultimate Chicken Horse</GameDir>
+    <Description>In-game menu (F8) listing installed BepInEx mods, their hotkeys and settings.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="$(GameDir)\BepInEx\core\BepInEx.dll" Private="false" />
+    <Reference Include="$(GameDir)\BepInEx\core\0Harmony.dll" Private="false" />
+    <Reference Include="$(GameDir)\UltimateChickenHorse_Data\Managed\UnityEngine.dll" Private="false" />
+    <Reference Include="$(GameDir)\UltimateChickenHorse_Data\Managed\Rewired_Core.dll" Private="false" />
+    <Reference Include="$(GameDir)\UltimateChickenHorse_Data\Managed\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(GameDir)\UltimateChickenHorse_Data\Managed\UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="$(GameDir)\UltimateChickenHorse_Data\Managed\UnityEngine.InputLegacyModule.dll" Private="false" />
+    <Reference Include="$(GameDir)\UltimateChickenHorse_Data\Managed\UnityEngine.TextRenderingModule.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- the house style window, shared with the catcar mods (guide: catcar/Shared/UI.md) -->
+    <Compile Include="../../catcar/Shared/NeonUI.cs" Link="NeonUI.cs" />
+    <Compile Include="../../catcar/Shared/DragWindow.cs" Link="DragWindow.cs" />
+  </ItemGroup>
+  <Target Name="Install" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GameDir)\BepInEx\plugins" />
+  </Target>
+</Project>
